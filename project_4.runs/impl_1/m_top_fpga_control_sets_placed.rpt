@@ -1,0 +1,87 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Fri Jun  5 11:49:16 2026
+| Host         : DESKTOP-G36EQJ9 running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file m_top_fpga_control_sets_placed.rpt
+| Design       : m_top_fpga
+| Device       : xc7a35t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |     9 |
+|    Minimum number of control sets                        |     9 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    28 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |     9 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |     2 |
+| >= 6 to < 8        |     0 |
+| >= 8 to < 10       |     3 |
+| >= 10 to < 12      |     1 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     0 |
+| >= 16              |     2 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               1 |            1 |
+| No           | No                    | Yes                    |               9 |            4 |
+| No           | Yes                   | No                     |               0 |            0 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |             163 |           59 |
+| Yes          | Yes                   | No                     |             639 |          170 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++------------------------------+---------------------------------------------------+------------------+------------------+----------------+--------------+
+|         Clock Signal         |                   Enable Signal                   | Set/Reset Signal | Slice Load Count | Bel Load Count | Bels / Slice |
++------------------------------+---------------------------------------------------+------------------+------------------+----------------+--------------+
+|  clock_divider/inst/clk_out1 |                                                   |                  |                1 |              1 |         1.00 |
+|  clock_divider/inst/clk_out1 | serial_transmitter/E[0]                           | btnC_IBUF        |                1 |              4 |         4.00 |
+|  clock_divider/inst/clk_out1 | serial_transmitter/FSM_onehot_fsm_state_reg[1][0] | btnC_IBUF        |                1 |              5 |         5.00 |
+|  clock_divider/inst/clk_out1 | serial_transmitter/data_reg_0                     | btnC_IBUF        |                1 |              8 |         8.00 |
+|  clock_divider/inst/clk_out1 | tx_data                                           | btnC_IBUF        |                1 |              8 |         8.00 |
+|  clock_divider/inst/clk_out1 |                                                   | btnC_IBUF        |                4 |              9 |         2.25 |
+|  clock_divider/inst/clk_out1 | serial_transmitter/clk_cnt_1                      | btnC_IBUF        |                4 |             10 |         2.50 |
+|  clock_divider/inst/clk_out1 | serial_transmitter/FSM_onehot_fsm_state_reg[2][0] | btnC_IBUF        |               51 |            128 |         2.51 |
+|  clock_divider/inst/clk_out1 | w_en_RND_reg_n_0                                  | btnC_IBUF        |              170 |            639 |         3.76 |
++------------------------------+---------------------------------------------------+------------------+------------------+----------------+--------------+
+
+
